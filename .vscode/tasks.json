@@ -1,0 +1,36 @@
+{
+"version": "2.0.0",
+"tasks": [
+{
+"label": "Build C++",
+"type": "process",
+"command": "C:/msys64/ucrt64/bin/g++.exe",
+"args": [
+"-std=c++17",
+"-g",
+"${file}",
+"-o",
+"${fileDirname}/${fileBasenameNoExtension}.exe"
+],
+"options": {
+"cwd": "${fileDirname}"
+},
+"problemMatcher": "$gcc",
+"group": {
+"kind": "build",
+"isDefault": true
+}
+},
+{
+"label": "Run C++",
+"type": "process",
+"command": "${fileDirname}/${fileBasenameNoExtension}.exe",
+"dependsOn": "Build C++",
+"dependsOrder": "sequence",
+"options": {
+"cwd": "${fileDirname}"
+},
+"problemMatcher": []
+}
+]
+}

@@ -18,6 +18,7 @@ They require frequent creation of enemies (hundreds), why create from scratch wh
 
 #include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 class EnemyPrototype{
 
@@ -35,24 +36,34 @@ class Enemy : public EnemyPrototype{
     double speed ;
     bool armored;
     string weapon;
+    vector<string> inventory;
 
     public:
-    Enemy(string type,int health, double speed,bool armored, string weapon)
-            : type(type), health(health), speed(speed), armored(armored), weapon(weapon){}
+    Enemy(string type,int health, double speed,bool armored, string weapon, vector<string> inventory)
+            : type(move(type)), health(health), speed(speed), armored(armored), weapon(move(weapon)), inventory(move(inventory)){}
 
     Enemy* clone() const override {
-        return new Enemy(type, health, speed, armored, weapon);
+        return new Enemy(type, health, speed, armored, weapon, inventory);
     } /*Shallow Clone*/
     // If any field is reference based, then use move operation (do deep cloning.)
 
     void setHealth(int health){
         this->health = health;
     }
+    void addItem(const string &item){
+        inventory.push_back(item);
+    }
     void printStats() {
        cout << type << " [Health: " << health 
             << ", Speed: " << speed 
             << ", Armored: " << (armored ? "true" : "false")
-            << ", Weapon: " << weapon << "]" << endl;
+            << ", Weapon: " << weapon 
+            << ", Inventory: [";
+        for (size_t i = 0; i < inventory.size(); i++) {
+            if (i > 0) cout << ", ";
+            cout << inventory[i];
+        }
+           cout << "]]" << endl;
    }
     
 };

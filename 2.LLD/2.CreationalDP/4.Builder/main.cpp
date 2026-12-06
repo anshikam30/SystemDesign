@@ -69,7 +69,7 @@ class HTTPRequestTelescoping{
 
 // }
 
-// The above approach works functionally correct. It is more error prone when the object becomes more complex. Becomes har dot rea and write.
+// The above approach works functionally correct. It is more error prone when the object becomes more complex. Becomes hard to read and write.
 
 // So, use builder pattern. Separates complex object creation logic from its representation, allows same constructor to create different representations.
 
